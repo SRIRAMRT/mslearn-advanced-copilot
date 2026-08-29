@@ -11,6 +11,43 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting started
+
+Follow these steps to run the project locally.
+
+### 1. Create and activate a virtual environment
+
+```bash
+cd /workspaces/mslearn-advanced-copilot
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the API
+
+```bash
+uvicorn main:app --reload
+```
+
+The app will start on:
+
+- http://127.0.0.1:8000
+- Swagger UI: http://127.0.0.1:8000/docs
+
+### 4. Run the tests
+
+```bash
+pytest -q
+```
+
+This project includes a small FastAPI app that serves weather data for countries and cities, and the tests validate the expected routes and responses.
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
